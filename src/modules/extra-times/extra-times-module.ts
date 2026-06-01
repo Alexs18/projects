@@ -5,6 +5,6 @@ import { ExtraTimesRoutingModule } from './extra-times-routing-module';
 
 @NgModule({
   declarations: [],
-  imports: [CommonModule, ExtraTimesRoutingModule],
+  imports: [CommonModule, ExtraTimesRoutingModule]
 })
 export class ExtraTimesModule {}

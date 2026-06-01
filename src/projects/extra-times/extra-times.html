@@ -1,1 +1,121 @@
-<p>extra-times works!</p>
+<div class="container-fluid border border-3 p-4 vh-100">
+    <div class="row h-100">
+
+        <div class="col-md-3">
+            <div class="border rounded h-100 p-4">
+                <h4 class="text-secondarcy p-3 texto-minusculas-sin-inicial typing-effect" style=" line-height: 1.75">
+                    {{contenttying}}
+                </h4>
+            </div>
+        </div>    
+
+        <div class="col-md-9">
+            <form [formGroup]="controlcalculos">
+                <div class="border rounded h-100 p-4">
+    
+                    <div class="mb-4">
+                        <h6 class="fw-bold">INGRESE SUS DATOS</h6>
+    
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="nombre" class="">Sueldo base:</label>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="nombre" class="">Hora de ingreso habitual:</label>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="nombre" class="">Hora de salida habitual:</label>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input formControlName="sueldoBase" type="number" class="form-control" placeholder="Ejemplo. 480$" 
+                                (change)="calculatebases()">
+                            </div>
+                            <div class="col-md-4">
+                                <input formControlName="hora_ingreso_habitual" type="time" class="form-control" placeholder="Ejemplo. 08:00">
+                            </div>
+                            <div class="col-md-4">
+                                <input formControlName="hora_salida_habitual" type="time" class="form-control" placeholder="Ejemplo. 17:00"
+                                (blur)="calculatebases()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="row g-3">
+                            <div class="col-12 text-center">
+                                <label for="nombre" class="fw-bold">
+                                    Ingrese su fecha a calcular
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input formControlName="horarioIngreso" type="date" class="form-control">
+                            </div>
+                            <div class="col-6">
+                                <input formControlName="horarioSalida" type="date" class="form-control" (change)="createweek()">
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div>
+                      
+                    </div>
+    
+                </div>
+            </form>
+
+            @if (_showbases.length > 0) {
+              <p class="typing-effect2 mt-3">{{ _showbases }}</p>
+            } @else {
+              <p></p>
+            }
+
+            <div class="mb-4 mt-4">
+                <table class="table table-bordered">
+                    <thead>
+                      <tr>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Día de la semana</th>
+                        <th scope="col">Hora ingreso</th>
+                        <th scope="col">Hora salida </th>
+                        <th scope="col"> 
+                            <button class="btn btn-success" 
+                            >
+                                GLOBAL
+                            </button>    
+                        </th>
+                        <th scope="col"> $ Horas al 50% </th>
+                        <th scope="col"> $ Horas al 100% </th>
+                        <th scope="col"> Total ingresos extras $ </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                       @for (item of hourstables; track item.date; let i = $index) {
+                        <tr>
+                         <td>{{ item.day_of_week }}</td>
+                          <td>{{ item.date }}</td>
+                          <td contenteditable="true" (blur)="updateHoursIn(item, $event)">{{ item.hours_in }}</td>
+                          <td contenteditable="true" (blur)="updateHoursOut(item, $event)">{{ item.hours_out }}</td>
+                          <td>
+                            <button class="btn btn-sm btn-primary text-center"
+                            (click)="calculateextrahours(item.day_of_week, item)">
+                                CALCULAR
+                            </button>
+                          </td>
+                          <td> {{ item.fifty_percent  | currency  }} </td>
+                          <td> {{ item.hundred_percent  | currency  }} </td>
+                          <td> {{ item.total_money  | currency }} </td>
+                        </tr>
+                      } @empty {
+                        <tr>
+                          <td colspan="3"></td>
+                        </tr>
+                      }
+                    </tbody>
+                </table>
+            </div>
+    
+        </div>
+
+    </div>
+</div>
