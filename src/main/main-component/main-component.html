@@ -1,1 +1,36 @@
-<p>main-component works!</p>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="display-5 text-secondary fw-semibold">Mis Proyectos</h1>
+      <p class="text-muted">Seleccione una aplicación para comenzar</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-5 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 border-top border-primary border-3">
+          <div class="card-body p-4 d-flex flex-column align-items-center text-center">
+            <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle mb-3">
+              <i class="bi bi-clock-history fs-3"></i>
+            </div>
+            <h5 class="card-title text-dark mb-3 fw-medium">Cálculo de horas extras</h5>
+            <p class="card-text text-muted small mb-4">Gestione, controle y calcule las jornadas laborales y horas adicionales de forma automática.</p>
+            <a routerLink="/hours/extras" class="btn btn-outline-primary btn-sm px-4 mt-auto">Aceder al módulo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 border-top border-secondary border-3 bg-white">
+          <div class="card-body p-4 d-flex flex-column align-items-center text-center">
+            <div class="p-3 bg-secondary bg-opacity-10 text-secondary rounded-circle mb-3">
+              <i class="bi bi-graph-up-arrow fs-3"></i>
+            </div>
+            <h5 class="card-title text-dark mb-3 fw-medium">Análisis de sitio web</h5>
+            <p class="card-text text-muted small mb-4">Monitoree métricas, tráfico y rendimiento general de sus plataformas digitales.</p>
+            <button class="btn btn-outline-secondary btn-sm px-4 mt-auto" disabled>Próximamente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
