@@ -6,6 +6,65 @@
     text-transform: uppercase;
 }
 
+.opacityclass {
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+.h-auto-md {
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .h-auto-md {
+        height: 100%;
+        margin-bottom: 0;
+    }
+}
+
+td[contenteditable="true"] {
+    min-width: 80px;
+    background-color: rgba(0, 0, 0, 0.01);
+    cursor: text;
+}
+
+@media (max-width: 576px) {
+    label {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+    }
+    
+    .form-control {
+        font-size: 0.95rem;
+    }
+}
+
+
+.typing-effect, .typing-effect2 {
+    word-break: break-word; 
+    hyphens: auto;
+}
+
+@media (max-width: 767px) {
+    .typing-effect {
+        font-size: 1.15rem !important; 
+        padding: 0.5rem !important;
+    }
+}
+
+/* --- Paginación Responsiva --- */
+@media (max-width: 576px) {
+    .d-flex.justify-content-between.p-2 {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 1rem;
+    }
+    ::v-deep .pagination {
+        font-size: 0.85rem;
+    }
+}
+
 
 .typing-effect2 {
             font-size: 1rem;

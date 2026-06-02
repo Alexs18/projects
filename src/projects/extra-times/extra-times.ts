@@ -1,15 +1,17 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
+import { FormGroup, FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { calculatediferentdays, currentdate, getdayofweek, getdaterestday, diferenthours } from '../../entyties/dates/manage-dates';
 import { alert } from '../../entyties/alerts/manage-alerts';
 import { calculetime, bases } from '../../interfaces/times/calcultetime';
 import { interval } from 'rxjs';
-import { ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef, inject, DestroyRef } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 
 @Component({
   selector: 'app-extra-times',
-  imports: [ReactiveFormsModule, CurrencyPipe],
+  imports: [ReactiveFormsModule, CurrencyPipe, NgbPaginationModule, FormsModule],
   standalone: true,
   templateUrl: './extra-times.html',
   styleUrl: './extra-times.css',
@@ -23,6 +25,10 @@ export class ExtraTimes  implements OnInit, AfterViewInit {
     horarioSalida: new FormControl(currentdate())
   });
 
+  suscribevalue:any; 
+  page: number = 1;
+  pageSize: number = 5;
+
   hourstables:calculetime[] = [];
   bases:bases = {money_per_hour:0,money_per_hour_fifty_percent:0,money_per_hour_hundred_percent:0};
 
@@ -31,19 +37,24 @@ export class ExtraTimes  implements OnInit, AfterViewInit {
     CALCULA TUS HORAS EXTRAS DE 
     FORMA RAPIDA Y SENCILLA SIN NECESIDAD DE HACER CALCULOS MANUALES O USAR HERRAMIENTAS COMPLEJAS
   `;
+  private destroyRef = inject(DestroyRef)
 
   
-  constructor(private cdr: ChangeDetectorRef){
+  constructor(
+    private cdr: ChangeDetectorRef,
+  ){
     
   }
+
   contenttying: string = '';
 
   ngOnInit(){
-
+   
   }
   ngAfterViewInit(){
     let punter = -1;
-    interval(50).subscribe(()=>{
+    interval(50)
+    .subscribe(()=>{
       if(this.contenttying.length <= this._contenttying.length){
         punter++;
         this.contenttying += this._contenttying[punter] !== undefined ?
@@ -53,6 +64,10 @@ export class ExtraTimes  implements OnInit, AfterViewInit {
     })
   }
 
+   get paginatedHoursTables(): any[] {
+    const startIndex = (this.page - 1) * this.pageSize;
+    return this.hourstables.slice(startIndex, startIndex + this.pageSize);
+  }
 
 
   createweek(){
@@ -98,17 +113,16 @@ export class ExtraTimes  implements OnInit, AfterViewInit {
   
   }
   calculateextrahours(day_of_week:string, data:any){
-    console.log('la data')
-    console.log(data)
+
     if(this.controlcalculos.get('sueldoBase')?.value === ''){
-      return alert('warning', 'ATENCIÓN' ,'QUE ERES ESTUPIDO O QUE? DEBES INGRESAR UN SUELDO BASE PARA REALIZAR EL CALCULO'); 
+      return alert('warning', 'ATENCIÓN' ,'DEBES INGRESAR UN SUELDO BASE PARA REALIZAR EL CALCULO'); 
     }
     const gethourstable = this.hourstables.find(item => item.day_of_week === day_of_week);
     if(gethourstable === undefined){
       return ''
     }
     if(gethourstable.hours_out == this.controlcalculos.get('hora_salida_habitual')?.value){
-      return alert('warning', 'ATENCIÓN' ,'QUE ERES TONTO O QUE NO VES QUE NO TIENES HORAS EXTRAS ESTE DIA');
+      return alert('warning', 'ATENCIÓN' ,'NO TIENES HORAS EXTRAS ESTE DIA');
     }
 
     if(gethourstable.date === 'Sábado' || gethourstable.date === 'Domingo'){
@@ -136,21 +150,20 @@ export class ExtraTimes  implements OnInit, AfterViewInit {
 
   }
 
-updateHoursIn(item: any, event: any) {
-  const newValue = event.target.innerText;
-  item.hours_in = newValue;
-  console.log('Objeto actualizado hours_in:', item);
-}
+  updateHoursIn(item: any, event: any) {
+    const newValue = event.target.innerText;
+    item.hours_in = newValue;
+  }
 
-updateHoursOut(item: any, event: any) {
-  const newValue = event.target.innerText;
-  item.hours_out = newValue;
-  console.log('Objeto actualizado hours_out:', item);
-}
+  updateHoursOut(item: any, event: any) {
+    const newValue = event.target.innerText;
+    item.hours_out = newValue;
+  }
 
 
   showbases():boolean{
     return this.controlcalculos.get('sueldoBase')?.value !== '' && this.controlcalculos.get('hora_ingreso_habitual')?.value !== '00:00' && this.controlcalculos.get('hora_salida_habitual')?.value !== ''
   }
+ 
 
 }
